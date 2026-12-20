@@ -1,0 +1,19 @@
+# Render.com Blueprint (무료 플랜 Node 웹 서비스)
+# 사용법: 이 저장소를 GitHub에 올린 뒤 Render → New → Blueprint → 저장소 선택 → Apply
+# 상세 절차는 README.md 참고.
+services:
+  - type: web
+    name: space-runner-multiplayer
+    runtime: node
+    plan: free
+    region: singapore        # 한국에서 가장 가까운 무료 리전 (oregon / ohio / virginia / frankfurt / singapore)
+    branch: main
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20.18.1"
+      - key: NODE_ENV
+        value: production
